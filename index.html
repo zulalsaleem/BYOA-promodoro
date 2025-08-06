@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-clock"></i> Pomodoro Timer</h1>
+            <p>Stay focused and productive with the Pomodoro Technique</p>
+        </header>
+
+        <main>
+            <div class="timer-card">
+                <div class="timer-display">
+                    <div class="time" id="time">25:00</div>
+                    <div class="status" id="status">Ready to start</div>
+                </div>
+
+                <div class="timer-controls">
+                    <button class="btn btn-primary" id="startBtn">
+                        <i class="fas fa-play"></i> Start
+                    </button>
+                    <button class="btn btn-secondary" id="pauseBtn" disabled>
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button class="btn btn-reset" id="resetBtn">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+
+                <div class="timer-modes">
+                    <button class="mode-btn active" data-time="25" data-mode="pomodoro">
+                        <i class="fas fa-brain"></i>
+                        <span>Pomodoro</span>
+                        <small>25 min</small>
+                    </button>
+                    <button class="mode-btn" data-time="5" data-mode="short-break">
+                        <i class="fas fa-coffee"></i>
+                        <span>Short Break</span>
+                        <small>5 min</small>
+                    </button>
+                    <button class="mode-btn" data-time="15" data-mode="long-break">
+                        <i class="fas fa-couch"></i>
+                        <span>Long Break</span>
+                        <small>15 min</small>
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-card">
+                <h3><i class="fas fa-chart-bar"></i> Today's Progress</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" id="completedPomodoros">0</div>
+                        <div class="stat-label">Pomodoros</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalFocusTime">0</div>
+                        <div class="stat-label">Focus Hours</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="currentStreak">0</div>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <h3><i class="fas fa-cog"></i> Settings</h3>
+                <div class="setting-item">
+                    <label for="autoStartBreaks">Auto-start breaks</label>
+                    <input type="checkbox" id="autoStartBreaks" checked>
+                </div>
+                <div class="setting-item">
+                    <label for="autoStartPomodoros">Auto-start pomodoros</label>
+                    <input type="checkbox" id="autoStartPomodoros">
+                </div>
+                <div class="setting-item">
+                    <label for="soundNotifications">Sound notifications</label>
+                    <input type="checkbox" id="soundNotifications" checked>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="notification" id="notification">
+        <div class="notification-content">
+            <i class="fas fa-bell"></i>
+            <span id="notificationText">Time's up!</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
